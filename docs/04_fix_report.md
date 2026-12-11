@@ -53,3 +53,18 @@ Kết quả kiểm chứng sau vòng 2: `flutter analyze` báo **No issues found
 | m05 zoom chip | Fixed | Vùng chạm 48×48. | |
 
 Còn lại: QA trên máy thật theo §4 của `05_tech_lead_rereview.md`. Một rủi ro chấp nhận được: nếu app bị kill đúng sau khi Gal lưu xong nhưng trước khi xoá bản ghi, banner sẽ hỏi lại và người dùng có thể tạo bản trùng (ưu tiên không mất ảnh hơn là trùng ảnh).
+
+## 5. CI / phân phối (theo quyết định "CÁCH 2" của Huy)
+
+- **R04 đã đóng**: iOS tối thiểu 15+.
+- `.gitignore` ở gốc repo được gộp với template Flutter có sẵn trong commit `baae64c`. Bỏ quy tắc `*.lock` của template đó để `pubspec.lock` được commit, giúp CI build ra đúng phiên bản. Có thêm `.gitattributes` để chuẩn hoá xuống dòng (`* text=auto`).
+- `.github/workflows/ios-unsigned.yml` chạy khi push lên `main` hoặc bấm tay, ghim Flutter 3.50.3:
+  - `ios-unsigned` (macos-latest): pub get, analyze, test, `build ios --release --no-codesign`, đóng gói `Payload/Runner.app` thành `composition_camera-unsigned.ipa`, upload artifact.
+  - `android-apk` (ubuntu-latest, Java 17): test, rồi build `app-debug.apk` và `app-release.apk` (ký bằng debug key), upload artifact.
+  - Golden test được gắn tag `golden` và bỏ qua trên CI vì pixel khác nhau giữa các hệ điều hành; vẫn chạy trên Windows.
+- README đã có hướng dẫn tải artifact, cài APK, cài IPA bằng Sideloadly (Developer Mode, tin cậy Apple ID, ký lại mỗi 7 ngày).
+- Kiểm chứng trên máy local: `flutter analyze` báo No issues found; `flutter test` pass 88/88; `flutter test --exclude-tags golden` pass 86/86.
+- Git: `git init` ở `13.APP_take_photo`, commit `4b0818d`, gộp `origin/main` (`baae64c`) bằng `--allow-unrelated-histories` (giải xung đột `.gitignore`), tạo merge commit `4e52b33`. Không force-push.
+- **Push: CHƯA thực hiện.** Lỗi `could not read Username for 'https://github.com'`, vì máy chưa có thông tin đăng nhập GitHub. Theo yêu cầu, mình dừng lại và không đoán token. Mọi thay đổi đã commit sẵn ở local, remote `origin` đã cấu hình.
+  - Huy chỉ cần mở terminal tại `D:\1.project\13.APP_take_photo` và chạy `git push -u origin main`. Git Credential Manager đã cài sẵn và sẽ mở trình duyệt để đăng nhập GitHub.
+  - Sau khi push, GitHub Actions tự chạy. Kết quả build iOS/APK chưa kiểm chứng được cho tới khi có lần chạy đầu tiên.
