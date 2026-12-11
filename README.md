@@ -25,7 +25,8 @@ Mỗi lần push lên `main`, workflow [`ios-unsigned.yml`](.github/workflows/io
 1. Mở https://github.com/luuhuy01/App-photo/actions và chọn lần chạy mới nhất có dấu ✅.
 2. Kéo xuống mục **Artifacts** để tải về (phải đăng nhập GitHub):
    - `composition_camera-unsigned-ipa`: file `.ipa` cho iPhone, **chưa ký**.
-   - `composition_camera-apk`: `app-release.apk` (nên dùng) và `app-debug.apk` cho Android.
+   - `composition_camera-apk`: `app-release.apk` (bản universal, khoảng 53 MB) và `app-debug.apk` cho Android.
+   - `composition_camera-apk-arm64`: `app-arm64-v8a-release.apk`, bản nhẹ, chạy được trên hầu hết điện thoại Android từ 2017 trở lại đây.
 3. Giải nén file `.zip` vừa tải để lấy `.ipa` hoặc `.apk`.
 
 ### Cài lên Android
