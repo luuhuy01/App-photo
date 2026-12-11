@@ -1,0 +1,3 @@
+tags:
+  golden:
+    description: Pixel goldens rendered on Windows; skipped on CI (other OS).
