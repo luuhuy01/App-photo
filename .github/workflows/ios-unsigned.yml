@@ -70,7 +70,10 @@ jobs:
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: "17"
+          # AGP 9.x lint needs JDK 21 (calls List.removeLast(), a Java 21 API).
+          # With JDK 17 :camera_android_camerax:lintVitalAnalyzeRelease crashes
+          # with NoSuchMethodError (run 48845200889).
+          java-version: "21"
 
       - uses: subosito/flutter-action@v2
         with:

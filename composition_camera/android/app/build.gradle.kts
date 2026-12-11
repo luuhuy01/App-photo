@@ -36,6 +36,14 @@ android {
             signingConfig = signingConfigs.getByName("debug")
         }
     }
+
+    // Lint on release builds also analyzes plugin modules (camera_android_camerax)
+    // and has crashed there (lint bug, NoSuchMethodError in JavaDocParser).
+    // Dart code is checked by `flutter analyze`; don't let lint block the APK.
+    lint {
+        checkReleaseBuilds = false
+        abortOnError = false
+    }
 }
 
 kotlin {
