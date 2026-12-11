@@ -1,15 +1,24 @@
+# Flutter app repo (.gitignore). This merges GitHub's "Flutter" template
+# (initial commit baae64c) with the app's own rules. That template targets the
+# Flutter SDK repo itself, so its `*.lock` and `version` rules are dropped on
+# purpose: pubspec.lock MUST be committed for an app (reproducible CI builds).
+
 # ---- OS / editors ----
 .DS_Store
 Thumbs.db
 desktop.ini
 *.swp
 *.log
+*.class
+*.pyc
+.buildlog/
+.history
 .idea/
 *.iml
 *.ipr
 *.iws
 .vscode/
-.history/
+.fvm/
 
 # ---- Flutter / Dart ----
 **/.dart_tool/
@@ -17,22 +26,27 @@ desktop.ini
 **/.flutter-plugins-dependencies
 **/.packages
 **/.pub-cache/
+**/.pub-preload-cache/
 **/.pub/
 **/build/
 **/coverage/
 **/doc/api/
 **/.widget_preview/
 **/migrate_working_dir/
+**/generated_plugin_registrant.dart
 app.*.symbols
 app.*.map.json
+flutter_*.png
 
 # ---- Android ----
 **/android/local.properties
 **/android/.gradle/
+.gradle/
 **/android/captures/
 **/android/gradlew
 **/android/gradlew.bat
-**/android/gradle/wrapper/gradle-wrapper.jar
+**/android/**/gradle-wrapper.jar
+**/android/**/GeneratedPluginRegistrant.java
 **/android/app/debug/
 **/android/app/profile/
 **/android/app/release/
@@ -42,18 +56,31 @@ app.*.map.json
 
 # ---- iOS ----
 **/ios/Flutter/ephemeral/
+**/Flutter/ephemeral/
 **/ios/Flutter/.last_build_id
 **/ios/Flutter/App.framework
 **/ios/Flutter/Flutter.framework
 **/ios/Flutter/Flutter.podspec
 **/ios/Flutter/Generated.xcconfig
 **/ios/Flutter/flutter_export_environment.sh
-**/ios/Pods/
-**/ios/.symlinks/
+**/ios/Flutter/flutter_assets/
+**/ios/Flutter/app.flx
+**/ios/Flutter/app.zip
 **/ios/Runner/GeneratedPluginRegistrant.*
-**/ios/**/xcuserdata/
+**/ios/ServiceDefinitions.json
+**/ios/.generated/
+**/Pods/
+**/ios/.symlinks/
+**/ios/**/xcuserdata
 **/ios/**/DerivedData/
-**/ios/**/*.xcworkspace/xcuserdata/
+**/ios/**/*.mode1v3
+**/ios/**/*.mode2v3
+**/ios/**/*.moved-aside
+**/ios/**/*.pbxuser
+**/ios/**/*.perspectivev3
+**/macos/Flutter/GeneratedPluginRegistrant.swift
+
+# ---- Build outputs / signing ----
 *.ipa
 *.apk
 *.aab
