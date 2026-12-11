@@ -68,3 +68,7 @@ Còn lại: QA trên máy thật theo §4 của `05_tech_lead_rereview.md`. Mộ
 - **Push: CHƯA thực hiện.** Lỗi `could not read Username for 'https://github.com'`, vì máy chưa có thông tin đăng nhập GitHub. Theo yêu cầu, mình dừng lại và không đoán token. Mọi thay đổi đã commit sẵn ở local, remote `origin` đã cấu hình.
   - Huy chỉ cần mở terminal tại `D:\1.project\13.APP_take_photo` và chạy `git push -u origin main`. Git Credential Manager đã cài sẵn và sẽ mở trình duyệt để đăng nhập GitHub.
   - Sau khi push, GitHub Actions tự chạy. Kết quả build iOS/APK chưa kiểm chứng được cho tới khi có lần chạy đầu tiên.
+- **Cập nhật:** Huy đã push (GCM). Kết quả các lần chạy:
+  - Run [48845200889](https://github.com/luuhuy01/App-photo/actions/runs/48845200889), commit `b06fc5e`: iOS ✅, Android ❌. Lỗi ở `:camera_android_camerax:lintVitalAnalyzeRelease`: `NoSuchMethodError` (`List.removeLast()` là API chỉ có từ Java 21). AGP 9.3.1 cần JDK 21, nhưng job đang chạy JDK 17.
+  - Cách sửa (commit `a5c28ad`): workflow chuyển sang `java-version: "21"`, và thêm `lint { checkReleaseBuilds = false; abortOnError = false }` vào `android/app/build.gradle.kts` để phòng hờ, vì lint không kiểm tra code Dart.
+  - Run [48847550340](https://github.com/luuhuy01/App-photo/actions/runs/48847550340), commit `a5c28ad`: **iOS ✅ và Android ✅**. Artifact gồm `composition_camera-unsigned-ipa` (7,4 MB) và `composition_camera-apk` (115 MB, gồm cả bản release và debug).

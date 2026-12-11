@@ -93,6 +93,6 @@ Phase 3: model TFLite riêng (huấn luyện trên tập ảnh đẹp đã gán 
 ## Build & phân phối (CI)
 - Repo: https://github.com/luuhuy01/App-photo (gốc repo là `13.APP_take_photo/`). Workflow `.github/workflows/ios-unsigned.yml` chạy khi push lên `main` hoặc bấm tay, ghim Flutter 3.50.3:
   - Job `ios-unsigned` (macos-latest): pub get → analyze → test (bỏ tag `golden`) → `flutter build ios --release --no-codesign` → đóng gói `Payload/Runner.app` → artifact `composition_camera-unsigned.ipa`.
-  - Job `android-apk` (ubuntu-latest, Java 17): test → `app-debug.apk` + `app-release.apk`. Bản release ký bằng debug key, dùng để cài cá nhân, không đưa lên Play.
+  - Job `android-apk` (ubuntu-latest, **JDK 21**, vì lint của AGP 9 cần Java 21): test → `app-debug.apk` + `app-release.apk`. Bản release ký bằng debug key, dùng để cài cá nhân, không đưa lên Play.
 - **Phân phối iOS theo CÁCH 2** (không dùng Mac, không trả phí Apple Developer): Huy cài `.ipa` bằng Sideloadly trên Windows, ký bằng Apple ID miễn phí. Chứng chỉ có hạn 7 ngày, tối đa 3 app.
 - Golden test (`test/golden_templates_test.dart`, tag `golden`) chỉ so sánh trên Windows, vì font và khử răng cưa khác nhau giữa các hệ điều hành.
